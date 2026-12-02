@@ -429,9 +429,9 @@ function CandidateCard({
     `${searchName} ${discipline}`
   )}&l=${encodeURIComponent(location)}`;
 
-  const facebookUrl = `https://www.facebook.com/search/people/?q=${encodeURIComponent(
-    `${searchName} ${location}`
-  )}`;
+  const facebookUrl = `https://www.google.com/search?q=${encodeURIComponent(
+  `"${searchName}" ${location} site:facebook.com`
+)}`;
 
   return (
     <div className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
@@ -489,13 +489,13 @@ function CandidateCard({
               Indeed
             </a>
             <a
-              href={facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs px-3 py-1 rounded-lg bg-blue-800 text-white hover:bg-blue-900"
-            >
-              Facebook
-            </a>
+  href={facebookUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="text-xs px-3 py-1 rounded-lg bg-blue-800 text-white hover:bg-blue-900"
+>
+  Facebook
+</a>
           </div>
         </div>
         <button
