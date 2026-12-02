@@ -417,6 +417,22 @@ function CandidateCard({
   isSaved: boolean;
   onSave: () => void;
 }) {
+  const searchName = `${result.firstName} ${result.lastName}`.trim();
+  const location = [result.city, result.state].filter(Boolean).join(" ");
+  const discipline = result.taxonomyDesc || "";
+
+  const linkedinUrl = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(
+    `${searchName} ${discipline} ${location}`
+  )}`;
+
+  const indeedUrl = `https://www.indeed.com/resumes?q=${encodeURIComponent(
+    `${searchName} ${discipline}`
+  )}&l=${encodeURIComponent(location)}`;
+
+  const facebookUrl = `https://www.facebook.com/search/people/?q=${encodeURIComponent(
+    `${searchName} ${location}`
+  )}`;
+
   return (
     <div className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
       <div className="flex items-start justify-between gap-4">
@@ -434,7 +450,7 @@ function CandidateCard({
           <p className="text-sm text-blue-700 dark:text-cyan-400 font-medium mb-2">
             {result.taxonomyDesc || "Therapy Provider"}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 dark:text-slate-400 mb-3">
             {(result.city || result.state) && (
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5" />
@@ -452,6 +468,34 @@ function CandidateCard({
               </span>
             )}
             <span className="text-xs text-slate-400 dark:text-slate-500">NPI {result.npi}</span>
+          </div>
+
+          {/* Social search buttons */}
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs px-3 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={indeedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs px-3 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+            >
+              Indeed
+            </a>
+            <a
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs px-3 py-1 rounded-lg bg-blue-800 text-white hover:bg-blue-900"
+            >
+              Facebook
+            </a>
           </div>
         </div>
         <button
